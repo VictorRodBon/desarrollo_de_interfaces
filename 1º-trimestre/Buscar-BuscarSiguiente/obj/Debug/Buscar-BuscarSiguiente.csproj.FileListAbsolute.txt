@@ -1,0 +1,10 @@
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\bin\Debug\Buscar-BuscarSiguiente.exe.config
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\bin\Debug\Buscar-BuscarSiguiente.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\bin\Debug\Buscar-BuscarSiguiente.pdb
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar-BuscarSiguiente.csproj.AssemblyReference.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar_BuscarSiguiente.Buscar.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar_BuscarSiguiente.Properties.Resources.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar-BuscarSiguiente.csproj.GenerateResource.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar-BuscarSiguiente.csproj.CoreCompileInputs.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar-BuscarSiguiente.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\Buscar-BuscarSiguiente\obj\Debug\Buscar-BuscarSiguiente.pdb

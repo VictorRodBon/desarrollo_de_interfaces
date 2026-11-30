@@ -1,0 +1,10 @@
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.csproj.AssemblyReference.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.Form1.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.Properties.Resources.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.csproj.GenerateResource.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.csproj.CoreCompileInputs.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\bin\Debug\EjercicioPictureBox.exe.config
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\bin\Debug\EjercicioPictureBox.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\bin\Debug\EjercicioPictureBox.pdb
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\EjercicioPictureBox\obj\Debug\EjercicioPictureBox.pdb
