@@ -1,0 +1,10 @@
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\bin\Debug\MatriculaCheckBox-RadioButton.exe.config
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\bin\Debug\MatriculaCheckBox-RadioButton.exe
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\bin\Debug\MatriculaCheckBox-RadioButton.pdb
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox-RadioButton.csproj.AssemblyReference.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox_RadioButton.Form1.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox_RadioButton.Properties.Resources.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox-RadioButton.csproj.GenerateResource.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox-RadioButton.csproj.CoreCompileInputs.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox-RadioButton.exe
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\MatriculaCheckBox-RadioButton\obj\Debug\MatriculaCheckBox-RadioButton.pdb

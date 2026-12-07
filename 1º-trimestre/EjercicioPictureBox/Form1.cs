@@ -13,9 +13,22 @@ namespace EjercicioPictureBox
 {
     public partial class Form1 : Form
     {
-        List<String> imagenes = new List<string> { "C:\\Users\\Victor\\Downloads\\imagen1.jpg", "C:\\Users\\Victor\\Downloads\\imagen2.jpg", "C:\\Users\\Victor\\Downloads\\imagen3.jpg", "C:\\Users\\Victor\\Downloads\\imagen4.jpg", "C:\\Users\\Victor\\Downloads\\imagen5.jpg", "C:\\Users\\Victor\\Downloads\\imagen6.jpg" };
+        private readonly List<string> imagenes;
+
         public Form1()
         {
+            string carpetaImagenes = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "imagenes");
+
+            imagenes = new List<string>
+            {
+                Path.Combine(carpetaImagenes, "imagen1.jpg"),
+                Path.Combine(carpetaImagenes, "imagen2.jpg"),
+                Path.Combine(carpetaImagenes, "imagen3.jpg"),
+                Path.Combine(carpetaImagenes, "imagen4.jpg"),
+                Path.Combine(carpetaImagenes, "imagen5.jpg"),
+                Path.Combine(carpetaImagenes, "imagen6.jpg")
+            };
+
             InitializeComponent();
 
             radioButton1.Text = Path.GetFileName(imagenes[0]);
