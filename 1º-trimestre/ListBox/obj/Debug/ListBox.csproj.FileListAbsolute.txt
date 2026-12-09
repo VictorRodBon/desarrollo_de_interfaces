@@ -1,0 +1,10 @@
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\bin\Debug\ListBox.exe.config
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\bin\Debug\ListBox.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\bin\Debug\ListBox.pdb
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.csproj.AssemblyReference.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.Form1.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.Properties.Resources.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.csproj.GenerateResource.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.csproj.CoreCompileInputs.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox\obj\Debug\ListBox.pdb
