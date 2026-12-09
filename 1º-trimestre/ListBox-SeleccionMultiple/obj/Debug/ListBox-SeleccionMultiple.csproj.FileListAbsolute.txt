@@ -1,0 +1,10 @@
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\bin\Debug\ListBox-SeleccionMultiple.exe.config
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\bin\Debug\ListBox-SeleccionMultiple.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\bin\Debug\ListBox-SeleccionMultiple.pdb
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox-SeleccionMultiple.csproj.AssemblyReference.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox_SeleccionMultiple.Form1.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox_SeleccionMultiple.Properties.Resources.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox-SeleccionMultiple.csproj.GenerateResource.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox-SeleccionMultiple.csproj.CoreCompileInputs.cache
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox-SeleccionMultiple.exe
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\ListBox-SeleccionMultiple\obj\Debug\ListBox-SeleccionMultiple.pdb
