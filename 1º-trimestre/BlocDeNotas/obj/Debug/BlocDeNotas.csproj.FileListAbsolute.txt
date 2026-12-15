@@ -8,3 +8,4 @@ C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\Blo
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.csproj.CoreCompileInputs.cache
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.exe
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.pdb
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Buscar.resources

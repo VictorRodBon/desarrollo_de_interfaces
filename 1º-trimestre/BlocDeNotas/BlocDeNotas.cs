@@ -2,6 +2,7 @@
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace BlocDeNotas
 {
@@ -9,6 +10,8 @@ namespace BlocDeNotas
     {
         private string _currentFilePath = null;
         private bool _hasUnsavedChanges = false;
+
+        private String texto = "";
 
         public BlocDeNotas()
         {
@@ -25,10 +28,10 @@ namespace BlocDeNotas
 
         private void buscarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string texto = "";
-            if (string.IsNullOrEmpty(texto))
+            Buscar buscar = new Buscar();
+            if (buscar.ShowDialog() == DialogResult.OK)
             {
-                buscarToolStripMenuItem.Enabled = false;
+                texto = buscar.DatoDevuelto;
             }
 
             int indice = Contenido.Text.IndexOf(texto, StringComparison.OrdinalIgnoreCase);
@@ -63,6 +66,27 @@ namespace BlocDeNotas
 
         private void buscarSiguienteToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(texto))
+            {
+                MessageBox.Show("Introduce un texto para buscar.");
+                return;
+            }
+
+            int inicioBusqueda = Contenido.SelectionStart + Contenido.SelectionLength;
+            if (inicioBusqueda > Contenido.Text.Length)
+            {
+                inicioBusqueda = 0;
+            }
+
+
+            int indice = Contenido.Text.IndexOf(texto, inicioBusqueda, StringComparison.OrdinalIgnoreCase);
+
+            if (indice == -1 && inicioBusqueda > 0)
+            {
+                indice = Contenido.Text.IndexOf(texto, 0, StringComparison.OrdinalIgnoreCase);
+            }
+
+            AplicarResultadoBusqueda(indice, texto.Length, actualizarEstadoSiguiente: false);
 
         }
 
@@ -190,6 +214,43 @@ namespace BlocDeNotas
 
             string dirtyMark = _hasUnsavedChanges ? "*" : string.Empty;
             Text = $"{dirtyMark}{fileName} - Bloc de notas";
+        }
+
+        private void copiarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(Contenido.SelectedText))
+            {
+                Contenido.Copy();
+            }
+            else
+            {
+                MessageBox.Show("Por favor, selecciona primero el texto que deseas copiar.");
+            }
+        }
+
+        private void pegarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (Clipboard.ContainsText())
+            {
+                Contenido.Paste();
+            }
+        }
+
+        private void cortarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(Contenido.SelectedText))
+            {
+                Contenido.Cut();
+            }
+            else
+            {
+                MessageBox.Show("Por favor, selecciona primero el texto que deseas cortar.");
+            }
+        }
+
+        private void salirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
