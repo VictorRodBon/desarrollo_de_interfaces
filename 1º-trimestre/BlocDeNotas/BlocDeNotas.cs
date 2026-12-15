@@ -305,5 +305,29 @@ namespace BlocDeNotas
         {
             Contenido.Text = "";
         }
+
+        private void seleccionarTodoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Contenido.SelectAll();
+        }
+
+        private void fechaYHoraToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            InsertarEnCursor(DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
+        }
+
+        private void InsertarEnCursor(string textoAInsertar)
+        {
+            if (string.IsNullOrEmpty(textoAInsertar))
+            {
+                return;
+            }
+
+            Contenido.SelectionLength = 0;
+
+            Contenido.SelectedText = textoAInsertar;
+            Contenido.ScrollToCaret();
+            Contenido.Focus();
+        }
     }
 }
