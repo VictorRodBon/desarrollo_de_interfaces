@@ -9,3 +9,15 @@ C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\Blo
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.exe
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.pdb
 C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Buscar.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\bin\Debug\BlocDeNotas.exe.config
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\bin\Debug\BlocDeNotas.exe
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\bin\Debug\BlocDeNotas.pdb
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.csproj.AssemblyReference.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.BlocDeNotas.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Buscar.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Properties.Resources.resources
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.csproj.GenerateResource.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.csproj.CoreCompileInputs.cache
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.exe
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.pdb
+C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Reemplazar.resources

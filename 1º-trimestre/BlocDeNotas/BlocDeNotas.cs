@@ -2,7 +2,6 @@
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace BlocDeNotas
 {
@@ -10,8 +9,7 @@ namespace BlocDeNotas
     {
         private string _currentFilePath = null;
         private bool _hasUnsavedChanges = false;
-
-        private String texto = "";
+        private string texto = "";
 
         public BlocDeNotas()
         {
@@ -26,16 +24,89 @@ namespace BlocDeNotas
             UpdateTitle();
         }
 
-        private void buscarToolStripMenuItem_Click(object sender, EventArgs e)
+        public bool BuscarTexto(string textoABuscar, bool desdePosicionActual = true)
         {
-            Buscar buscar = new Buscar();
-            if (buscar.ShowDialog() == DialogResult.OK)
+            if (string.IsNullOrEmpty(textoABuscar))
             {
-                texto = buscar.DatoDevuelto;
+                MessageBox.Show("Introduce un texto para buscar.");
+                return false;
             }
 
-            int indice = Contenido.Text.IndexOf(texto, StringComparison.OrdinalIgnoreCase);
-            AplicarResultadoBusqueda(indice, texto.Length, actualizarEstadoSiguiente: false);
+            texto = textoABuscar;
+
+            int inicio = 0;
+            if (desdePosicionActual)
+            {
+                inicio = Contenido.SelectionStart + Contenido.SelectionLength;
+                if (inicio >= Contenido.Text.Length)
+                {
+                    inicio = 0;
+                }
+            }
+
+            int indice = Contenido.Text.Length > 0
+                ? Contenido.Text.IndexOf(texto, inicio, StringComparison.OrdinalIgnoreCase)
+                : -1;
+
+            if (indice == -1 && inicio > 0)
+            {
+                indice = Contenido.Text.IndexOf(texto, 0, StringComparison.OrdinalIgnoreCase);
+            }
+
+            AplicarResultadoBusqueda(indice, texto.Length, actualizarEstadoSiguiente: true);
+            return indice != -1;
+        }
+
+        public void ReemplazarTexto(string textoBuscar, string textoReemplazo)
+        {
+            if (string.IsNullOrEmpty(textoBuscar))
+            {
+                MessageBox.Show("Introduce un texto para buscar.");
+                return;
+            }
+
+            texto = textoBuscar;
+
+            bool seleccionCoincide = Contenido.SelectionLength > 0 &&
+                string.Equals(Contenido.SelectedText, textoBuscar, StringComparison.OrdinalIgnoreCase);
+
+            if (!seleccionCoincide)
+            {
+                if (!BuscarTexto(textoBuscar))
+                {
+                    return;
+                }
+            }
+
+            string reemplazoSeguro = textoReemplazo ?? string.Empty;
+            int inicioReemplazo = Contenido.SelectionStart;
+
+            Contenido.SelectedText = reemplazoSeguro;
+            Contenido.HideSelection = false;
+            Contenido.SelectionStart = inicioReemplazo;
+            Contenido.SelectionLength = reemplazoSeguro.Length;
+            Contenido.ScrollToCaret();
+            Contenido.Focus();
+            buscarSiguienteToolStripMenuItem.Enabled = true;
+        }
+
+        private void buscarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Buscar buscar = new Buscar())
+            {
+                if (buscar.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                BuscarTexto(buscar.DatoDevuelto, desdePosicionActual: false);
+            }
+        }
+
+        private void reemplazarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Reemplazar formReemplazar = new Reemplazar(this);
+            formReemplazar.Show(this);
         }
 
         private void AplicarResultadoBusqueda(int indice, int longitud, bool actualizarEstadoSiguiente)
@@ -66,28 +137,7 @@ namespace BlocDeNotas
 
         private void buscarSiguienteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(texto))
-            {
-                MessageBox.Show("Introduce un texto para buscar.");
-                return;
-            }
-
-            int inicioBusqueda = Contenido.SelectionStart + Contenido.SelectionLength;
-            if (inicioBusqueda > Contenido.Text.Length)
-            {
-                inicioBusqueda = 0;
-            }
-
-
-            int indice = Contenido.Text.IndexOf(texto, inicioBusqueda, StringComparison.OrdinalIgnoreCase);
-
-            if (indice == -1 && inicioBusqueda > 0)
-            {
-                indice = Contenido.Text.IndexOf(texto, 0, StringComparison.OrdinalIgnoreCase);
-            }
-
-            AplicarResultadoBusqueda(indice, texto.Length, actualizarEstadoSiguiente: false);
-
+            BuscarTexto(texto, desdePosicionActual: true);
         }
 
         private void nuevoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -127,13 +177,11 @@ namespace BlocDeNotas
             }
         }
 
-        // Conecta este método al evento Click de tu menú "Guardar"
         private void guardarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             GuardarDocumento();
         }
 
-        // Tu menú "Guardar como"
         private void guardarCToolStripMenuItem_Click(object sender, EventArgs e)
         {
             GuardarDocumentoComo();
@@ -251,6 +299,11 @@ namespace BlocDeNotas
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void eliminarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Contenido.Text = "";
         }
     }
 }
