@@ -252,5 +252,20 @@ namespace BlocDeNotas
         {
             this.Close();
         }
+
+        private void fuenteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FontDialog fontDialog = new FontDialog();
+            fontDialog.Font = Contenido.Font;
+            fontDialog.ShowColor = true;
+            fontDialog.Color = Contenido.ForeColor;
+            fontDialog.FontMustExist = true;
+
+            if (fontDialog.ShowDialog() == DialogResult.OK)
+            {
+                Contenido.Font = fontDialog.Font;
+                Contenido.ForeColor = fontDialog.Color;
+            }
+        }
     }
 }
