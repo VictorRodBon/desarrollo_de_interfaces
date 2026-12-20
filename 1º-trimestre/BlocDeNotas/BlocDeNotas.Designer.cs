@@ -151,91 +151,91 @@
             // deshacerToolStripMenuItem
             // 
             this.deshacerToolStripMenuItem.Name = "deshacerToolStripMenuItem";
-            this.deshacerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.deshacerToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.deshacerToolStripMenuItem.Text = "Deshacer";
             // 
             // copiarToolStripMenuItem
             // 
             this.copiarToolStripMenuItem.Name = "copiarToolStripMenuItem";
-            this.copiarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.copiarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.copiarToolStripMenuItem.Text = "Copiar";
             this.copiarToolStripMenuItem.Click += new System.EventHandler(this.copiarToolStripMenuItem_Click);
             // 
             // cortarToolStripMenuItem
             // 
             this.cortarToolStripMenuItem.Name = "cortarToolStripMenuItem";
-            this.cortarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.cortarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.cortarToolStripMenuItem.Text = "Cortar";
             this.cortarToolStripMenuItem.Click += new System.EventHandler(this.cortarToolStripMenuItem_Click);
             // 
             // pegarToolStripMenuItem
             // 
             this.pegarToolStripMenuItem.Name = "pegarToolStripMenuItem";
-            this.pegarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.pegarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.pegarToolStripMenuItem.Text = "Pegar";
             this.pegarToolStripMenuItem.Click += new System.EventHandler(this.pegarToolStripMenuItem_Click);
             // 
             // eliminarToolStripMenuItem
             // 
             this.eliminarToolStripMenuItem.Name = "eliminarToolStripMenuItem";
-            this.eliminarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.eliminarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.eliminarToolStripMenuItem.Text = "Eliminar";
             this.eliminarToolStripMenuItem.Click += new System.EventHandler(this.eliminarToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(159, 6);
             // 
             // buscarToolStripMenuItem
             // 
             this.buscarToolStripMenuItem.Name = "buscarToolStripMenuItem";
-            this.buscarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.buscarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.buscarToolStripMenuItem.Text = "Buscar";
             this.buscarToolStripMenuItem.Click += new System.EventHandler(this.buscarToolStripMenuItem_Click);
             // 
             // buscarSiguienteToolStripMenuItem
             // 
             this.buscarSiguienteToolStripMenuItem.Name = "buscarSiguienteToolStripMenuItem";
-            this.buscarSiguienteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.buscarSiguienteToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.buscarSiguienteToolStripMenuItem.Text = "Buscar siguiente";
             this.buscarSiguienteToolStripMenuItem.Click += new System.EventHandler(this.buscarSiguienteToolStripMenuItem_Click);
             // 
             // buscarAnteriorToolStripMenuItem
             // 
             this.buscarAnteriorToolStripMenuItem.Name = "buscarAnteriorToolStripMenuItem";
-            this.buscarAnteriorToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.buscarAnteriorToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.buscarAnteriorToolStripMenuItem.Text = "Buscar anterior";
             // 
             // reemplazarToolStripMenuItem
             // 
             this.reemplazarToolStripMenuItem.Name = "reemplazarToolStripMenuItem";
-            this.reemplazarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.reemplazarToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.reemplazarToolStripMenuItem.Text = "Reemplazar";
             this.reemplazarToolStripMenuItem.Click += new System.EventHandler(this.reemplazarToolStripMenuItem_Click);
             // 
             // irToolStripMenuItem
             // 
             this.irToolStripMenuItem.Name = "irToolStripMenuItem";
-            this.irToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.irToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.irToolStripMenuItem.Text = "Ir";
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(159, 6);
             // 
             // seleccionarTodoToolStripMenuItem
             // 
             this.seleccionarTodoToolStripMenuItem.Name = "seleccionarTodoToolStripMenuItem";
-            this.seleccionarTodoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.seleccionarTodoToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.seleccionarTodoToolStripMenuItem.Text = "Seleccionar todo";
             this.seleccionarTodoToolStripMenuItem.Click += new System.EventHandler(this.seleccionarTodoToolStripMenuItem_Click);
             // 
             // fechaYHoraToolStripMenuItem
             // 
             this.fechaYHoraToolStripMenuItem.Name = "fechaYHoraToolStripMenuItem";
-            this.fechaYHoraToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.fechaYHoraToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
             this.fechaYHoraToolStripMenuItem.Text = "Fecha y hora";
             this.fechaYHoraToolStripMenuItem.Click += new System.EventHandler(this.fechaYHoraToolStripMenuItem_Click);
             // 
@@ -253,6 +253,7 @@
             this.fuenteToolStripMenuItem.Name = "fuenteToolStripMenuItem";
             this.fuenteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.fuenteToolStripMenuItem.Text = "Fuente";
+            this.fuenteToolStripMenuItem.Click += new System.EventHandler(this.fuenteToolStripMenuItem_Click);
             // 
             // colorToolStripMenuItem
             // 
