@@ -21,3 +21,4 @@ C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug
 C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.exe
 C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.pdb
 C:\Users\Victor\DAM\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Reemplazar.resources
+C:\Users\Victor\desarrollo_de_interfaces\1º-trimestre\BlocDeNotas\obj\Debug\BlocDeNotas.Reemplazar.resources

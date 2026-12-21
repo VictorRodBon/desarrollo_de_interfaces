@@ -7,20 +7,20 @@ namespace BlocDeNotas
 {
     public partial class BlocDeNotas : Form
     {
-<<<<<<< HEAD
-        private string _currentFilePath = null;
-        private bool _hasUnsavedChanges = false;
-        private string texto = "";
-=======
         private string _rutaActual;
         private bool _hayCambios;
         private string _textoBusqueda = string.Empty;
->>>>>>> origin/main
+
+        private bool _cargandoContenido;
 
         public BlocDeNotas()
         {
             InitializeComponent();
-            Contenido.TextChanged += (_, __) => MarcarCambios(true);
+            Contenido.TextChanged += (_, __) =>
+            {
+                if (_cargandoContenido) return;
+                MarcarCambios(true);
+            };
             FormClosing += (_, e) => e.Cancel = !ConfirmarDescartarCambios();
             ActualizarTitulo();
         }
@@ -43,7 +43,7 @@ namespace BlocDeNotas
             if (!_hayCambios) return true;
 
             string nombre = string.IsNullOrWhiteSpace(_rutaActual) ? "Sin título" : Path.GetFileName(_rutaActual);
-            var respuesta = MessageBox.Show(this, $"¿Guardar los cambios en { nombre}?", "Bloc de notas",
+            var respuesta = MessageBox.Show(this, $"¿Guardar los cambios en {nombre}?", "Bloc de notas",
                 MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
             return respuesta == DialogResult.Yes ? Guardar() : respuesta == DialogResult.No;
@@ -51,65 +51,65 @@ namespace BlocDeNotas
 
         private void CargarContenido(string texto, string ruta)
         {
-            Contenido.Text = texto;
-            _rutaActual = ruta;
-            _hayCambios = false;
-            ActualizarTitulo();
+            _cargandoContenido = true;
+            try
+            {
+                Contenido.Text = texto;
+                _rutaActual = ruta;
+                _hayCambios = false;
+                ActualizarTitulo();
+            }
+            finally
+            {
+                _cargandoContenido = false;
+            }
         }
-
+        
         public bool BuscarTexto(string textoABuscar, bool desdePosicionActual = true)
         {
-<<<<<<< HEAD
             if (string.IsNullOrEmpty(textoABuscar))
             {
-                MessageBox.Show("Introduce un texto para buscar.");
+                MessageBox.Show(this, "Introduce un texto para buscar.", "Buscar", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
 
-            texto = textoABuscar;
+            _textoBusqueda = textoABuscar;
 
             int inicio = 0;
             if (desdePosicionActual)
             {
                 inicio = Contenido.SelectionStart + Contenido.SelectionLength;
-                if (inicio >= Contenido.Text.Length)
+                if (inicio > Contenido.Text.Length)
                 {
                     inicio = 0;
                 }
             }
 
-            int indice = Contenido.Text.Length > 0
-                ? Contenido.Text.IndexOf(texto, inicio, StringComparison.OrdinalIgnoreCase)
-                : -1;
-
-            if (indice == -1 && inicio > 0)
+            bool encontrado = BuscarDesdeIndice(inicio);
+            if (!encontrado && inicio > 0)
             {
-                indice = Contenido.Text.IndexOf(texto, 0, StringComparison.OrdinalIgnoreCase);
+                encontrado = BuscarDesdeIndice(0);
             }
 
-            AplicarResultadoBusqueda(indice, texto.Length, actualizarEstadoSiguiente: true);
-            return indice != -1;
+            return encontrado;
         }
 
         public void ReemplazarTexto(string textoBuscar, string textoReemplazo)
         {
             if (string.IsNullOrEmpty(textoBuscar))
             {
-                MessageBox.Show("Introduce un texto para buscar.");
+                MessageBox.Show(this, "Introduce un texto para buscar.", "Reemplazar", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            texto = textoBuscar;
+            _textoBusqueda = textoBuscar;
 
             bool seleccionCoincide = Contenido.SelectionLength > 0 &&
                 string.Equals(Contenido.SelectedText, textoBuscar, StringComparison.OrdinalIgnoreCase);
 
-            if (!seleccionCoincide)
+            if (!seleccionCoincide && !BuscarTexto(textoBuscar, desdePosicionActual: true))
             {
-                if (!BuscarTexto(textoBuscar))
-                {
-                    return;
-                }
+                return;
             }
 
             string reemplazoSeguro = textoReemplazo ?? string.Empty;
@@ -117,63 +117,20 @@ namespace BlocDeNotas
 
             Contenido.SelectedText = reemplazoSeguro;
             Contenido.HideSelection = false;
-            Contenido.SelectionStart = inicioReemplazo;
-            Contenido.SelectionLength = reemplazoSeguro.Length;
+            Contenido.Select(inicioReemplazo, reemplazoSeguro.Length);
             Contenido.ScrollToCaret();
             Contenido.Focus();
             buscarSiguienteToolStripMenuItem.Enabled = true;
         }
 
-        private void buscarToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            using (Buscar buscar = new Buscar())
-            {
-                if (buscar.ShowDialog(this) != DialogResult.OK)
-                {
-                    return;
-                }
-
-                BuscarTexto(buscar.DatoDevuelto, desdePosicionActual: false);
-            }
-        }
-
-        private void reemplazarToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            Reemplazar formReemplazar = new Reemplazar(this);
-            formReemplazar.Show(this);
-        }
-=======
-            using (var buscar = new Buscar())
-            {
-                if (buscar.ShowDialog(this) != DialogResult.OK) return;
-
-                _textoBusqueda = buscar.DatoDevuelto ?? string.Empty;
-                if (string.IsNullOrEmpty(_textoBusqueda)) return;
->>>>>>> origin/main
-
-                BuscarTexto(0);
-            }
-        }
-
-        private void buscarSiguienteToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-<<<<<<< HEAD
-            BuscarTexto(texto, desdePosicionActual: true);
-=======
-            if (string.IsNullOrEmpty(_textoBusqueda)) return;
-
-            int inicio = Contenido.SelectionStart + Contenido.SelectionLength;
-            if (!BuscarTexto(inicio) && inicio > 0)
-            {
-                BuscarTexto(0);
-            }
-        }
-
-        private bool BuscarTexto(int inicio)
+        private bool BuscarDesdeIndice(int inicio)
         {
             if (inicio > Contenido.Text.Length) inicio = 0;
 
-            int indice = Contenido.Text.IndexOf(_textoBusqueda, inicio, StringComparison.OrdinalIgnoreCase);
+            int indice = Contenido.Text.Length > 0
+                ? Contenido.Text.IndexOf(_textoBusqueda, inicio, StringComparison.OrdinalIgnoreCase)
+                : -1;
+
             bool encontrado = indice != -1;
             buscarSiguienteToolStripMenuItem.Enabled = encontrado;
 
@@ -190,7 +147,29 @@ namespace BlocDeNotas
             }
 
             return encontrado;
->>>>>>> origin/main
+        }
+
+        private void buscarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var buscar = new Buscar())
+            {
+                if (buscar.ShowDialog(this) != DialogResult.OK) return;
+
+                BuscarTexto(buscar.DatoDevuelto, desdePosicionActual: false);
+            }
+        }
+
+        private void reemplazarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Reemplazar formReemplazar = new Reemplazar(this);
+            formReemplazar.Show(this);
+        }
+
+        private void buscarSiguienteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(_textoBusqueda)) return;
+
+            BuscarTexto(_textoBusqueda, desdePosicionActual: true);
         }
 
         private void nuevoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -213,26 +192,14 @@ namespace BlocDeNotas
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(this, $"No se pudo abrir el archivo:{ ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, $"No se pudo abrir el archivo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
-<<<<<<< HEAD
-        private void guardarToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            GuardarDocumento();
-        }
-
-        private void guardarCToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            GuardarDocumentoComo();
-        }
-=======
         private void guardarToolStripMenuItem_Click(object sender, EventArgs e) => Guardar();
 
         private void guardarCToolStripMenuItem_Click(object sender, EventArgs e) => GuardarComo();
->>>>>>> origin/main
 
         private bool Guardar() => string.IsNullOrWhiteSpace(_rutaActual) ? GuardarComo() : EscribirArchivo(_rutaActual);
 
@@ -264,7 +231,7 @@ namespace BlocDeNotas
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, $"No se pudo guardar el archivo:{ ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, $"No se pudo guardar el archivo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -325,6 +292,18 @@ namespace BlocDeNotas
             Contenido.SelectedText = textoAInsertar;
             Contenido.ScrollToCaret();
             Contenido.Focus();
+        }
+
+        private void colorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            using (var colorDialog = new ColorDialog { Color = Contenido.ForeColor })
+            {
+                if (colorDialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    Contenido.ForeColor = colorDialog.Color;
+                }
+            }
         }
     }
 }
